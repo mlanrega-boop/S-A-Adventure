@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;A</title>
+<meta name="claude:search" content="S&amp;A, a children's game with three parts: a ten-level memory card game with a surprise at the end, a free drawing and colouring pad with a gallery, and an animated eight-page picture story about a lost star. Bright night-sky look with two cartoon children.">
+<meta name="description" content="Memory cards, drawing and a star story.">
+<meta name="theme-color" content="#1b3a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="home" class="view">
+  <div id="homeArt"></div>
+  <h1>S&amp;A</h1>
+  <button id="sound" class="round corner-l" aria-label="Sound"></button>
+  <a class="round corner-r" href="#grownups" id="gear" aria-label="Grown-ups"></a>
+  <nav>
+    <a href="#levels" class="big coral"><span id="navCards"></span>Cards</a>
+    <a href="#draw" class="big sun"><span id="navDraw"></span>Draw</a>
+    <a href="#story" class="big milk"><span id="navStory"></span>Story</a>
+  </nav>
+</section>
+
+<section id="levels" class="view" hidden>
+  <header><a class="round" href="#home" data-i="home" aria-label="Home"></a><h2>Pick a level</h2></header>
+  <div id="map"></div>
+</section>
+
+<section id="play" class="view" hidden>
+  <header><a class="round" href="#levels" data-i="back" aria-label="Back to levels"></a><h2 id="playTitle"></h2><span id="found" aria-live="polite"></span></header>
+  <div id="table"></div>
+</section>
+
+<section id="draw" class="view" hidden>
+  <header>
+    <a class="round" href="#home" data-i="home" aria-label="Home"></a>
+    <button class="round" id="pagesBtn" data-i="page" aria-label="Choose a page"></button>
+    <a class="round" href="#gallery" data-i="gallery" aria-label="My drawings"></a>
+    <button id="save" class="pill">Save</button>
+  </header>
+  <div class="fit"><div class="paper"><canvas id="cv" width="900" height="1200" aria-label="Drawing paper"></canvas><div id="overlay"></div></div></div>
+  <div id="tray">
+    <div id="swatches"></div>
+    <div id="tools"></div>
+  </div>
+</section>
+
+<section id="gallery" class="view" hidden>
+  <header><a class="round" href="#draw" data-i="back" aria-label="Back to drawing"></a><h2>My drawings</h2></header>
+  <div id="shelf"></div>
+</section>
+
+<section id="story" class="view" hidden>
+  <header><a class="round" href="#home" data-i="home" aria-label="Home"></a><h2>The lost star</h2><button class="round" id="read" data-i="speak" aria-label="Read to me"></button></header>
+  <div class="fit"><div class="paper" id="scene"></div></div>
+  <p id="words" aria-live="polite"></p>
+  <footer><button class="round lg" id="prev" data-i="back" aria-label="Page before"></button><span id="dots"></span><button class="round lg go" id="next" data-i="next" aria-label="Next page"></button></footer>
+</section>
+
+<section id="grownups" class="view" hidden>
+  <header><a class="round" href="#home" data-i="home" aria-label="Home"></a><h2>For grown-ups</h2></header>
+  <form id="gate">
+    <label for="sum" id="gateQ"></label>
+    <input id="sum" inputmode="numeric" autocomplete="off">
+    <button class="pill">Open</button>
+    <p id="gateMsg" role="status"></p>
+  </form>
+  <div id="settings" hidden>
+    <form id="names">
+      <p>Names and recordings stay on this device. They are never uploaded.</p>
+      <label for="nameS">Name for S</label><input id="nameS" maxlength="14" autocomplete="off">
+      <label for="nameA">Name for A</label><input id="nameA" maxlength="14" autocomplete="off">
+      <label for="from">Sign the level 10 surprise (optional)</label><input id="from" maxlength="24" autocomplete="off" placeholder="Love, Papa">
+      <button class="pill">Save names</button>
+    </form>
+    <div class="block">
+      <h3>Your voice for level 10</h3>
+      <p id="voiceMsg" role="status"></p>
+      <button class="pill" id="rec">Record</button>
+      <button class="pill alt" id="hear" hidden>Listen</button>
+      <button class="pill alt" id="forget" hidden>Delete recording</button>
+    </div>
+    <div class="block">
+      <h3>Level 10 surprise</h3>
+      <button class="pill" id="peek">Watch it</button>
+    </div>
+    <div class="block">
+      <h3>Start the card levels again</h3>
+      <button class="pill alt" id="reset">Lock levels 2 to 10</button>
+    </div>
+  </div>
+</section>
+
+<div id="sheet" class="over" hidden><div class="card" role="dialog" aria-modal="true" id="sheetBody"></div></div>
+<div id="finale" class="over" hidden role="dialog" aria-modal="true" aria-label="Level 10 surprise">
+  <div id="hearts"></div>
+  <div id="finaleArt"></div>
+  <p id="to"></p>
+  <p id="love">I love you<b id="count">3,000</b></p>
+  <p id="sign"></p>
+  <button class="pill" id="finaleDone">Yay!</button>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
